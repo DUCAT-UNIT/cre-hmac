@@ -21,11 +21,10 @@ def main():
     args = parser.parse_args()
     os.chdir(Path(__file__).resolve().parent)
     expected = json.loads(Path("hashes.json").read_text())
-    for name in ("CRE_ETH_PRIVATE_KEY", "CRE_API_KEY", "GOFLAGS", "GOTOOLCHAIN"):
+    for name in ("CRE_ETH_PRIVATE_KEY", "CRE_API_KEY", "CRE_TARGET", "GOFLAGS", "GOTOOLCHAIN"):
         os.environ.pop(name, None)
     os.environ.update(GOWORK="off", GOENV="off", NO_COLOR="1")
-    output = run("cre", "workflow", "hash", "./mainnet", "-T", "mainnet",
-                 "--public_key", OWNER, "--public-env", "./mainnet/.env.public",
+    output = run("cre", "workflow", "hash", "./mainnet", "--public_key", OWNER,
                  "--env", os.devnull, "--non-interactive")
     print(output, flush=True)
     for name in ("Binary", "Config", "Workflow"):

@@ -59,7 +59,7 @@ jobs:
       - name: Reproduce the November mainnet binary and configuration
         run: |
           cmp .env.public mainnet/.env.public
-          test "$(cat mainnet/.env.public)" = "GOTOOLCHAIN=$(go env GOVERSION)"
+          printf 'GOTOOLCHAIN=%s\nCRE_TARGET=mainnet\n' "$(go env GOVERSION)" | cmp - .env.public
           make -C mainnet build
           go mod verify
           echo 'cf182aa7bfd65e358da0b4421242cf9b73243c268148307f22b46c9213562d87  mainnet/wasm/workflow.wasm' | sha256sum --check
