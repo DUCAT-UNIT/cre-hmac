@@ -1,0 +1,7 @@
+mainnet:
+  user-workflow:
+    workflow-name: mainnet
+    deployment-registry: onchain:ethereum-mainnet
+  workflow-artifacts:
+    workflow-path: ./wasm/workflow.wasm
+    config-path: ./config.mainnet-unified.json

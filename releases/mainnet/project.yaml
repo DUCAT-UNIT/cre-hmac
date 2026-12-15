@@ -1,0 +1,8 @@
+mainnet:
+  cre-cli:
+    don-family: zone-a
+  account:
+    workflow-owner-address: "0x6970d0e3F2bAB21C82d670335E180f12D9Cd1f84"
+  rpcs:
+    - chain-name: ethereum-mainnet
+      url: https://ethereum-rpc.publicnode.com

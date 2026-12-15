@@ -10,12 +10,27 @@ event becomes revealable only when the threshold is breached.
 
 ---
 
+## Verify the Bitcoin mainnet publisher
+
+The [November 1 release](releases/mainnet/) is a self-contained CRE project.
+It retains the original Go module, configuration and compiler inputs so the
+other workflows can evolve independently. With CRE CLI 1.43.0, Go, make,
+Python 3 and Foundry cast installed, run from the repository root
+
+```sh
+python3 releases/mainnet/verify.py --rpc https://ethereum-rpc.publicnode.com
+```
+
+This rebuilds the publisher and compares its workflow ID with the active
+Chainlink registry entry on Ethereum. No wallet or Chainlink login is needed.
+
 ## TL;DR
 
-Two workflow trees:
+Workflow trees:
 
 | Dir | Purpose | Network |
 |---|---|---|
+| [`releases/mainnet/`](releases/mainnet/) | Deployed BTC/USD publisher and independent verification instructions | Bitcoin mainnet |
 | `hmac/` | Legacy workflow (single binary, single cron) | deprecated |
 | `hmac-dev/` | Unified workflow (single binary, single cron, plus HTTP adjustment controls) | mutinynet / testnet4 / alpha |
 
