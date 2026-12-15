@@ -41,3 +41,26 @@ jobs:
           GOOS=wasip1 GOARCH=wasm go build -o /tmp/hmac-dev.wasm ./hmac-dev
           GOOS=wasip1 GOARCH=wasm go build -o /tmp/hmac.wasm ./hmac
           GOOS=wasip1 GOARCH=wasm go build -o /tmp/cre-tester.wasm ./cre-tester
+
+  mainnet-reproduction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: releases/mainnet
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version: '1.27.3'
+          cache-dependency-path: releases/mainnet/go.sum
+      - name: Reproduce the November mainnet binary and configuration
+        run: |
+          cmp .env.public mainnet/.env.public
+          test "$(cat mainnet/.env.public)" = "GOTOOLCHAIN=$(go env GOVERSION)"
+          make -C mainnet build
+          go mod verify
+          echo 'cf182aa7bfd65e358da0b4421242cf9b73243c268148307f22b46c9213562d87  mainnet/wasm/workflow.wasm' | sha256sum --check
+          echo '455b148801bee20a34919f096390b0b50f5e726202dc586e43d56a94fcc338c5  mainnet/config.mainnet-unified.json' | sha256sum --check

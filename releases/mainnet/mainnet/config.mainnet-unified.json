@@ -1,0 +1,14 @@
+{
+  "contract_name": "mainnet",
+  "admin_address": "0x6970d0e3F2bAB21C82d670335E180f12D9Cd1f84",
+  "relay_url": "https://relay.ducatprotocol.com",
+  "network": "main",
+  "authorized_key": "",
+  "http_enabled": false,
+  "oracle_pubkey": "b72c210921ecc80228779aa7dd1a3214796b247e041c840ce8c2c28322ba0834",
+  "rate_min": 1.36,
+  "rate_max": 10,
+  "step_size": 0.01,
+  "liquidation_thold": 1.35,
+  "max_feed_age_seconds": 3900
+}

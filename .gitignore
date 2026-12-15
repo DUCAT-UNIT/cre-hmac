@@ -4,6 +4,8 @@
 .env.*.local
 .env.*
 !.env.example
+!/releases/mainnet/.env.public
+!/releases/mainnet/mainnet/.env.public
 secrets.local.yaml
 **/secrets.local.yaml
 *.pem
