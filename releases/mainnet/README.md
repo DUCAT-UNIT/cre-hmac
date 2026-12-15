@@ -23,13 +23,14 @@ registry. Omit `--rpc` to check only the local release hashes.
 
 ## Check independently
 
-Run both commands from `releases/mainnet`. Compare the workflow hash with
+Run both commands from `releases/mainnet`. The checked-in `.env.public` files
+select the `mainnet` target and pin Go 1.27.3. Compare the workflow hash with
 the first field of getWorkflow, ignoring the 0x prefix. The second field is the
 owner and the fourth is the status (0 means active). Confirm the registry and
 owner independently before relying on them.
 
 ```sh
-cre workflow hash ./mainnet -T mainnet --public-env ./mainnet/.env.public --public_key 0x6970d0e3F2bAB21C82d670335E180f12D9Cd1f84
+cre workflow hash ./mainnet --public_key 0x6970d0e3f2bab21c82d670335e180f12d9cd1f84
 
 cast call --rpc-url https://ethereum-rpc.publicnode.com \
   0x4Ac54353FA4Fa961AfcC5ec4B118596d3305E7e5 \
